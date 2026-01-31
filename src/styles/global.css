@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #CCFF00;
+  --color-secondary: #00FFFF;
+  --color-primary-hover: #b3e600;
+  --color-secondary-hover: #00cccc;
+  --color-background: #121212;
+  --color-surface: #1E1E1E;
+  --color-surface-hover: #2A2A2A;
+  --color-text-main: #FFFFFF;
+  --color-text-muted: #A1A1AA;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-main antialiased;
+  }
+  ::selection {
+    @apply bg-primary text-background;
+  }
+}
