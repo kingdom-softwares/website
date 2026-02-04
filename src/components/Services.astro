@@ -1,0 +1,151 @@
+---
+import {
+  Rocket,
+  Cpu,
+  Server,
+  ArrowUpRight,
+  CodeXml,
+  Bot,
+  Shield,
+  CircleCheck,
+} from "@lucide/astro";
+
+const services = [
+  {
+    id: "web",
+    title: "Web & Landing Pages",
+    subtitle: "Frontend de Alta Performance",
+    description:
+      "Sites projetados para carregar em milissegundos. Focados em Core Web Vitals, SEO e conversão máxima.",
+    icon: Rocket,
+    secondaryIcon: CodeXml,
+    borderColor: "border-primary",
+    textColor: "text-primary",
+    features: [
+      "Stack Moderna",
+      "Score 95-100 no Google PageSpeed",
+      "SEO Técnico Otimizado",
+      "Design Responsivo",
+      "Integração com Analytics",
+    ],
+  },
+  {
+    id: "automacao",
+    title: "Automação & IA",
+    subtitle: "Operações Autônomas (n8n)",
+    description:
+      "Transformamos processos manuais em fluxos automáticos inteligentes. Sua empresa rodando 24/7 sem erros humanos.",
+    icon: Cpu,
+    secondaryIcon: Bot,
+    borderColor: "border-secondary",
+    textColor: "text-secondary",
+    features: [
+      "Integração WhatsApp + CRM",
+      "Fluxos complexos no n8n",
+      "Disparos de E-mail Marketing",
+      "Chatbots com Inteligência Artificial",
+      "Relatórios Automáticos",
+    ],
+  },
+  {
+    id: "infra",
+    title: "Infra Gerenciada",
+    subtitle: "DevOps & Hospedagem",
+    description:
+      "Sua aplicação sempre online. Configuramos, monitoramos e protegemos seus servidores para você dormir tranquilo.",
+    icon: Server,
+    secondaryIcon: Shield,
+    borderColor: "border-purple-400",
+    textColor: "text-purple-400",
+    features: [
+      "Configuração de VPS/Cloud",
+      "Parceria Oficial Hostinger",
+      "Certificados SSL (HTTPS)",
+      "Rotinas de Backup Automático",
+      "Proteção contra DDoS (Cloudflare)",
+    ],
+  },
+];
+---
+
+<section class="py-24 bg-background relative" id="servicos">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-20">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">
+        Soluções <span
+          class="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary"
+          >End-to-End</span
+        >
+      </h2>
+      <p class="text-text-muted text-lg max-w-2xl mx-auto">
+        Não vendemos apenas "horas de desenvolvimento". Entregamos ecossistemas
+        digitais completos, da infraestrutura à interface do usuário.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {
+        services.map((service) => (
+          <div
+            class={`relative flex flex-col h-full bg-surface rounded-2xl p-8 border border-white/5 overflow-hidden hover:${service.borderColor} transition-colors group`}
+          >
+            <div class="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+
+            <div
+              class={`absolute -right-6 -top-6 text-white/5 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12`}
+            >
+              <service.secondaryIcon class="w-32 h-32" />
+            </div>
+
+            <div class="relative z-10 mb-6">
+              <div
+                class={`w-14 h-14 rounded-xl flex items-center justify-center bg-white/5 mb-6 border border-white/10 group-hover:scale-110 transition-transform duration-300`}
+              >
+                <service.icon class={`w-7 h-7 ${service.textColor}`} />
+              </div>
+
+              <h3 class="text-2xl font-bold mb-1">{service.title}</h3>
+              <span
+                class={`text-xs font-mono uppercase tracking-wider ${service.textColor} opacity-80`}
+              >
+                {service.subtitle}
+              </span>
+            </div>
+
+            <p class="text-text-muted text-sm leading-relaxed mb-8 relative z-10">
+              {service.description}
+            </p>
+
+            <ul class="space-y-3 mb-8 relative z-10 flex-1">
+              {service.features.map((feature) => (
+                <li class="flex items-start gap-3 text-sm text-gray-300">
+                  <CircleCheck
+                    class={`w-5 h-5 ${service.textColor} shrink-0`}
+                  />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="relative z-10 mt-auto pt-6 border-t border-white/5">
+              <a href="#" class="flex items-center justify-between group/btn">
+                <span
+                  class={`font-medium group-hover/btn:${service.textColor} transition-colors`}
+                >
+                  Solicitar Orçamento
+                </span>
+                <div
+                  class={`w-8 h-8 rounded-full flex items-center justify-center bg-white/5 group-hover/btn:bg-${service.textColor.replace("text-", "bg-")} transition-colors`}
+                >
+                  <ArrowUpRight
+                    class={`w-4 h-4 group-hover/btn:${service.textColor}`}
+                  />
+                </div>
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
