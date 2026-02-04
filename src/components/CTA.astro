@@ -1,4 +1,5 @@
 ---
+import { WHATSAPP_LINK } from "@/constants";
 import { MessageCircle, Mail } from "@lucide/astro";
 ---
 
@@ -26,7 +27,7 @@ import { MessageCircle, Mail } from "@lucide/astro";
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
       <a
-        href="https://wa.me/5547997694522"
+        href={WHATSAPP_LINK}
         target="_blank"
         class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-primary text-black font-bold text-lg rounded-md hover:bg-primary-hover transition-all hover:scale-105 shadow-[0_0_20px_rgba(204,255,0,0.3)] hover:shadow-[0_0_40px_rgba(204,255,0,0.5)]"
       >

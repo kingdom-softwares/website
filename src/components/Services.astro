@@ -1,4 +1,5 @@
 ---
+import { WHATSAPP_LINK } from "@/constants";
 import {
   Rocket,
   Cpu,
@@ -68,7 +69,7 @@ const services = [
 ];
 ---
 
-<section class="py-24 bg-background relative" id="servicos">
+<section class="py-24 bg-background relative" id="services">
   <div class="max-w-7xl mx-auto px-6">
     <div class="text-center mb-20">
       <h2 class="text-3xl md:text-5xl font-bold mb-6">
@@ -128,7 +129,11 @@ const services = [
             </ul>
 
             <div class="relative z-10 mt-auto pt-6 border-t border-white/5">
-              <a href="#" class="flex items-center justify-between group/btn">
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                class="flex items-center justify-between group/btn"
+              >
                 <span
                   class={`font-medium group-hover/btn:${service.textColor} transition-colors`}
                 >
